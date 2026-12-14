@@ -36,8 +36,8 @@ export function createMemoryIdempotencyStore(): IdempotencyStore {
     async store(key, result) {
       results.set(key, result);
     },
-    async get() {
-      return null; // Type-safe: actual retrieval
+    async get<T>(key: string): Promise<T | null> {
+      return (results.get(key) as T | undefined) ?? null;
     },
     async release(key) {
       reserved.delete(key);
